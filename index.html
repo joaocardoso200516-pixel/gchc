@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fluxo Tech • Agendamento</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 text-white">
+
+  <div class="min-h-screen flex flex-col items-center justify-start pt-12 px-4">
+    <div class="w-full max-w-md">
+      <h1 class="text-4xl font-bold text-center mb-2 text-blue-400">Fluxo Tech</h1>
+      <p class="text-center text-gray-300 mb-8 text-lg">Preencha os dados para agendar seu horário</p>
+
+      <!-- 1. NOME COMPLETO -->
+      <div class="mb-5">
+        <label class="block mb-2 font-semibold text-lg">Nome Completo:</label>
+        <input type="text" id="nome" placeholder="Seu nome completo" class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-lg">
+      </div>
+
+      <!-- 2. WHATSAPP -->
+      <div class="mb-5">
+        <label class="block mb-2 font-semibold text-lg">Seu WhatsApp:</label>
+        <input type="tel" id="whatsapp" placeholder="(00) 00000-0000" class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-lg">
+      </div>
+
+      <!-- 3. SERVIÇOS -->
+      <div class="mb-5">
+        <label class="block mb-2 font-semibold text-lg">Escolha o Serviço:</label>
+        <select id="servico" class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-lg">
+          <option value="">Selecione um serviço...</option>
+          <option>Corte de Cabelo — R$ 50,00 — 30 min</option>
+          <option>Barba — R$ 30,00 — 15 min</option>
+          <option>Pintura Completa — R$ 100,00 — 60 min</option>
+          <option>Manicure — R$ 40,00 — 45 min</option>
+        </select>
+      </div>
+
+      <!-- 4. DATA -->
+      <div class="mb-5">
+        <label class="block mb-2 font-semibold text-lg">Data do Atendimento:</label>
+        <input type="date" id="data" class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-lg">
+      </div>
+
+      <!-- 5. HORÁRIO -->
+      <div class="mb-8">
+        <label class="block mb-2 font-semibold text-lg">Horário:</label>
+        <select id="horario" class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-lg">
+          <option value="">Escolha o horário...</option>
+          <option>09:00</option>
+          <option>10:00</option>
+          <option>11:00</option>
+          <option>14:00</option>
+          <option>15:00</option>
+          <option>16:00</option>
+        </select>
+      </div>
+
+      <!-- BOTÃO DE ENVIAR -->
+      <button onclick="enviar()" class="w-full p-4 rounded-lg bg-blue-500 hover:bg-blue-600 font-bold text-xl transition">
+        Confirmar Agendamento
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // COLOQUE AQUI O NÚMERO DA DONA (SÓ NÚMEROS, COM DDD)
+    const numeroDona = "5567999998888"; // EXEMPLO: 55 + DDD + NÚMERO
+
+    function enviar() {
+      // PEGAR OS DADOS
+      const nome = document.getElementById("nome").value;
+      const whatsapp = document.getElementById("whatsapp").value;
+      const servico = document.getElementById("servico").value;
+      const data = document.getElementById("data").value;
+      const horario = document.getElementById("horario").value;
+
+      // VERIFICAR SE PREENCHEU TUDO
+      if (!nome || !whatsapp || !servico || !data || !horario) {
+        alert("⚠️ Preencha todos os campos por favor!");
+        return;
+      }
+
+      // MONTAR A MENSAGEM BONITA
+      const mensagem = `✅ NOVO AGENDAMENTO FLUXO TECH!
+
+👤 Nome: ${nome}
+📱 WhatsApp: ${whatsapp}
+💇 Serviço: ${servico}
+📅 Data: ${data}
+⏰ Horário: ${horario}
+
+Aguardando confirmação!`;
+
+      // ABRIR O WHATSAPP DIRETO
+      const link = `https://wa.me/${numeroDona}?text=${encodeURIComponent(mensagem)}`;
+      window.open(link, "_blank");
+    }
+  </script>
+
+</body>
+</html>
